@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GIMP — in your browser</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="description" content="Desktop GIMP running locally in your browser. Zero uploads." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="brand">
+            <svg class="brand-mark" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <rect x="2.25" y="2.25" width="15.5" height="15.5" rx="3.5" stroke="currentColor" stroke-width="1.6" />
+              <path d="M5.5 13.5C7 10.5 9.8 7.6 13.8 5.8C13.6 9.2 11.4 12.1 8.4 13.8L5.5 13.5Z" fill="#e58f48" />
+              <circle cx="6.2" cy="14" r="1.2" fill="#e5e5e7" />
+            </svg>
+            <span class="brand-name">GIMP</span>
+          </div>
+          <div class="status" role="status" aria-live="polite">
+            <span class="status-dot" id="status-dot"></span>
+            <span class="status-text" id="status-text">starting…</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <input id="file-input" type="file" accept="image/*,.xcf,.psd,.webp,.svg,.bmp,.tiff,.ico" hidden />
+          <button id="btn-open" class="tb-btn tb-btn-primary" type="button" disabled>
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2.5 5.25V12a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V6.5a1 1 0 0 0-1-1H8L6.7 3.8a1 1 0 0 0-.8-.3H3.5a1 1 0 0 0-1 1v.75Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+            </svg>
+            <span>Open image</span>
+          </button>
+
+          <div class="files-wrap">
+            <button id="btn-files" class="tb-btn" type="button" aria-expanded="false" aria-controls="files-menu" disabled>
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 2.5v7.25m0 0L5.25 7M8 9.75 10.75 7M2.75 11.25v1.25a1 1 0 0 0 1 1h8.5a1 1 0 0 0 1-1v-1.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Download</span>
+            </button>
+            <div class="files-menu" id="files-menu" hidden>
+              <div class="files-menu-head">
+                <span>Saved in /work</span>
+                <button id="btn-files-refresh" class="icon-btn" type="button" title="Refresh file list">
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M13 8a5 5 0 1 1-1.35-3.42M13 3.25v2.25h-2.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+              <div class="files-list" id="files-list"></div>
+              <div class="files-menu-foot">Save or export to <code>/work</code> inside GIMP</div>
+            </div>
+          </div>
+
+          <button id="btn-restart" class="tb-btn" type="button" title="Restart GIMP">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M13 8a5 5 0 1 1-1.35-3.42M13 3.25v2.25h-2.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Restart</span>
+          </button>
+
+          <span class="divider" aria-hidden="true"></span>
+          <span class="range-meta" id="range-meta">0 MiB</span>
+          <a class="credit-link" href="https://github.com/pithings/unkernel" target="_blank" rel="noopener">powered by unkernel</a>
+        </div>
+      </header>
+
+      <main class="stage" id="stage">
+        <canvas id="fb-canvas" width="1280" height="760" tabindex="0"></canvas>
+
+        <div class="overlay" id="overlay">
+          <div class="overlay-inner">
+            <h1 class="overlay-title" id="overlay-title">GIMP</h1>
+            <p class="overlay-text" id="overlay-text">Preparing Linux workspace…</p>
+            <div class="progress-track" id="progress-track">
+              <div class="progress-bar"></div>
+            </div>
+            <button id="btn-retry" class="tb-btn tb-btn-primary overlay-retry" type="button" hidden>Retry</button>
+          </div>
+          <pre class="error-log" id="error-log" hidden></pre>
+        </div>
+
+        <div class="drop-scrim" id="drop-scrim" hidden>
+          <div class="drop-frame">Drop image to open in GIMP</div>
+        </div>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
