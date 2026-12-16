@@ -9,6 +9,8 @@
     "preview": "vite preview --host 0.0.0.0 --port 4180 --strictPort"
   },
   "dependencies": {
+    "@jitl/quickjs-ng-wasmfile-release-sync": "^0.32.0",
+    "quickjs-emscripten-core": "^0.32.0",
     "unkernel": "0.3.0-261208-e33fa0c"
   },
   "devDependencies": {
