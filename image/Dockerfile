@@ -316,7 +316,7 @@ else
   exec gimp-2.10 --no-splash /work/canvas.png
 fi
 EOF
-cat <<'EOF' > /usr/local/bin/gimp-open
+RUN cat <<'EOF' > /usr/local/bin/gimp-open
 #!/bin/sh
 export DISPLAY=:0
 export HOME=/root
@@ -324,7 +324,7 @@ export DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-session
 export XDG_RUNTIME_DIR=/tmp
 exec gimp-2.10 --no-splash "$@"
 EOF
-chmod +x /usr/local/bin/gimp-run /usr/local/bin/gimp-open
+RUN chmod +x /usr/local/bin/gimp-run /usr/local/bin/gimp-open
 
 # Print final unpacked image footprint for easy verification
 RUN du -sh /usr/lib /usr/share/gimp /usr/share/icons 2>/dev/null || true
