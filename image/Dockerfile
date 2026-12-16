@@ -11,6 +11,8 @@ ENV DISPLAY=:0 \
     XDG_CONFIG_HOME=/root/.config \
     XDG_CACHE_HOME=/root/.cache \
     GIMP2_DIRECTORY=/root/.config/GIMP/2.10 \
+    GEGL_USE_OPENCL=no \
+    GEGL_THREADS=1 \
     NO_AT_BRIDGE=1 \
     GTK_MODULES=""
 
@@ -46,8 +48,6 @@ RUN apk add --no-cache gimp \
       /usr/share/info \
       /usr/share/gimp/2.0/tips \
       /usr/share/gimp/2.0/images/gimp-splash.png \
-      /usr/share/gimp/2.0/icons/Symbolic* \
-      /usr/share/gimp/2.0/icons/Color/scalable \
       /usr/lib/gegl-0.4/ff-load.so \
       /usr/lib/gegl-0.4/ff-save.so \
       /usr/lib/gegl-0.4/exr-load.so \
@@ -121,7 +121,7 @@ RUN cat <<'EOF' > /root/.config/GIMP/2.10/gimprc
 (undo-size 64m)
 (undo-levels 20)
 (theme "Dark")
-(icon-theme "Legacy")
+(icon-theme "Color")
 (default-image
     (width 960)
     (height 600)
