@@ -144,20 +144,21 @@ RUN cat <<'EOF' > /root/.config/GIMP/2.10/gimprc
 EOF
 
 # Patch Openbox's real default rc.xml so normal GIMP windows always fill (0,0) 100% borderless
-RUN cp /etc/xdg/openbox/rc.xml /root/.config/openbox/rc.xml \
-    && awk '
-      /<\/applications>/ {
-        print "  <application type=\"normal\">"
-        print "    <decor>no</decor>"
-        print "    <position force=\"yes\"><x>0</x><y>0</y></position>"
-        print "    <size><width>100%</width><height>100%</height></size>"
-        print "    <maximized>yes</maximized>"
-        print "    <focus>yes</focus>"
-        print "  </application>"
-      }
-      { print }
-    ' /etc/xdg/openbox/rc.xml > /root/.config/openbox/rc.xml.tmp \
-    && mv /root/.config/openbox/rc.xml.tmp /root/.config/openbox/rc.xml
+RUN <<'SH'
+set -e
+awk '
+  /<\/applications>/ {
+    print "  <application type=\"normal\">"
+    print "    <decor>no</decor>"
+    print "    <position force=\"yes\"><x>0</x><y>0</y></position>"
+    print "    <size><width>100%</width><height>100%</height></size>"
+    print "    <maximized>yes</maximized>"
+    print "    <focus>yes</focus>"
+    print "  </application>"
+  }
+  { print }
+' /etc/xdg/openbox/rc.xml > /root/.config/openbox/rc.xml
+SH
 
 # Pre-bake pluginrc + starter 960x600 canvas PNG on native arm64
 RUN gimp-console-2.10 -b '(let* ((img (car (gimp-image-new 960 600 RGB))) (layer (car (gimp-layer-new img 960 600 RGB-IMAGE "Background" 100 LAYER-MODE-NORMAL)))) (gimp-image-insert-layer img layer 0 0) (gimp-context-set-background (list 248 248 246)) (gimp-drawable-fill layer FILL-BACKGROUND) (file-png-save-defaults RUN-NONINTERACTIVE img layer "/work/canvas.png" "/work/canvas.png") (gimp-quit 0))' \
